@@ -1,35 +1,36 @@
-import { useEffect,useState } from "react";
+import { useState,useEffect } from "react";
 
-export default function Users() {
-    const [users,setUsers] = useState([])
-    const [loading, setLoading] = useState(true)
+export default function Users(){
+
+    const [user,setuser]= useState([])
+    const[ loading,setLoading]= useState(true)
 
     useEffect(()=> {
+      
+        fetch("https://jsonplaceholder.typicode.com/users")
 
-    fetch('https://randomuser.me/api/?results=5')
-    .then((res)=> res.json())
-    .then((data)=> {
-
-        setUsers(data.results)
-        setLoading(false)
-    })
+        .then(res=>res.json())
+        .then(data=> {
+          
+         setuser(data)
+         setLoading(false)   
+        })
     },[])
 
-    if (loading) return <p> Loading.......</p>
+    if (loading) return <p> Loading .. .. .. </p>
 
     return(
         <div>
-         <h2> Random Users</h2>
-         <ul>
-         {users.map((users,index)=> (
-         <li key={index}>
-         <p>{users.name.first} {users.name.last}</p>
-         <p> {users.email}</p>
-         <p>{users.location.city}</p>   
-         </li>   
-         ))}   
-            </ul>   
+        <ul>
+          {user.map((user,index)=> (
+        <li key={index}>
+       Name :  {user.name} |
+        Location :  {user.address.city} | 
+        Email: {user.email}
+            
+        </li>
+          ))} 
+            </ul>    
         </div>
     )
- 
 }
